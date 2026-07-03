@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .[test]
+      - name: Tests
+        run: pytest -v
+      - name: CLI smoke
+        run: |
+          # account: the search SLO in the fixture is blown -> --fail-at high exits 1
+          if slo-budget account --config examples/slos.json --fail-at high > /tmp/a.md; then
+            echo "ERROR: blown-budget fixture did not trip --fail-at high"; exit 1
+          fi
+          grep -q "exhausted" /tmp/a.md
+          # burn: checkout fires CRITICAL -> --fail-at critical exits 1
+          if slo-budget burn --config examples/burn.json --fail-at critical > /tmp/b.md; then
+            echo "ERROR: fast-burn fixture did not trip --fail-at critical"; exit 1
+          fi
+          # calc + JSON valid
+          slo-budget calc --objective 0.999 --good 9985000 --total 9990000 --format json > /tmp/c.json
+          python -c "import json; json.load(open('/tmp/c.json'))"
+          # percentage mistake is rejected
+          if slo-budget calc --objective 99.9 --good 1 --total 1 2>/dev/null; then
+            echo "ERROR: objective 99.9 should have been rejected"; exit 1
+          fi

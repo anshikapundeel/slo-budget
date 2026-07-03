@@ -1,0 +1,31 @@
+{
+  "slos": [
+    {
+      "name": "checkout-availability",
+      "objective": 0.999,
+      "window_days": 28,
+      "description": "proportion of non-5xx responses",
+      "good": 9985000,
+      "total": 9990000,
+      "elapsed_days": 14
+    },
+    {
+      "name": "search-latency-300ms",
+      "objective": 0.99,
+      "window_days": 28,
+      "description": "proportion of search requests under 300ms",
+      "good": 4900000,
+      "total": 5000000,
+      "elapsed_days": 14
+    },
+    {
+      "name": "api-availability",
+      "objective": 0.9995,
+      "window_days": 28,
+      "description": "non-5xx, tight objective, budget healthy",
+      "good": 19998000,
+      "total": 20000000,
+      "elapsed_days": 7
+    }
+  ]
+}

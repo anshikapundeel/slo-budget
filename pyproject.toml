@@ -1,0 +1,25 @@
+[build-system]
+requires      = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name            = "slo-budget"
+version         = "0.1.0"
+description     = "SLO error-budget accounting and multi-window burn-rate alerting. Computes budget consumed/remaining, projects exhaustion, and evaluates Google SRE Workbook burn-rate alerts."
+readme          = "README.md"
+license         = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies    = []
+
+[project.scripts]
+slo-budget = "slo_budget.__main__:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts   = "-ra --strict-markers"
+
+[tool.setuptools.packages.find]
+include = ["slo_budget*"]

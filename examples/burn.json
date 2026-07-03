@@ -1,0 +1,18 @@
+{
+  "slos": [
+    {
+      "name": "checkout-availability",
+      "objective": 0.999,
+      "window_days": 30,
+      "long_window":  {"good": 9850, "total": 10000, "duration_hours": 1.0},
+      "short_window": {"good": 985,  "total": 1000,  "duration_hours": 0.0833}
+    },
+    {
+      "name": "api-availability",
+      "objective": 0.999,
+      "window_days": 30,
+      "long_window":  {"good": 99950, "total": 100000, "duration_hours": 1.0},
+      "short_window": {"good": 9995,  "total": 10000,  "duration_hours": 0.0833}
+    }
+  ]
+}
